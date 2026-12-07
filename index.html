@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#174D38">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Padel Americano">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Padel Americano – 6 spillere</title>
+<style>
+:root{--deep:#174D38;--green:#287653;--mint:#91CFA7;--pale:#E7F0E7;--cream:#F4E8C8;--silver:#DCE5E9;--white:#fff;--bronze:#C58A58;--ink:#174D38;--muted:#527565;--line:#c8ddce;--danger:#a34b42}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--deep);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
+header{background:linear-gradient(135deg,var(--deep),var(--green));color:var(--white);padding:26px 16px 24px;text-align:center;border-radius:0 0 24px 24px}
+header .eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mint);font-weight:800}
+h1{font-size:27px;margin:6px 0 4px;line-height:1.15}
+header p{margin:0;color:#e3f2e7;font-size:14px}
+main{width:min(980px,100%);margin:0 auto;padding:18px 13px 48px}
+.section{margin:18px 0 24px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 2px 11px}
+h2{font-size:20px;margin:0;color:var(--deep)}
+.sub{font-size:12px;color:var(--muted);margin:3px 0 0}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 4px 14px #174d380b}
+.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.player-field label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin:0 0 5px}
+input{font:inherit;color:var(--deep)}
+.player-field input,.score-input{width:100%;border:1.5px solid var(--line);background:#f8fbf8;border-radius:11px;padding:11px 10px;outline:none}
+input:focus{border-color:var(--green);box-shadow:0 0 0 3px #91cfa744}
+.match-list{display:grid;gap:11px}
+.match{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:13px;box-shadow:0 3px 12px #174d3809}
+.match-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.match-no{background:var(--deep);color:white;border-radius:9px;padding:4px 9px;font-size:12px;font-weight:800}
+.status{font-size:11px;font-weight:800;color:var(--muted);background:var(--pale);padding:5px 8px;border-radius:20px}
+.status.valid{background:#e2f4e7;color:#23613f}.status.invalid{background:#fff0e8;color:var(--danger)}
+.match-body{display:grid;grid-template-columns:minmax(0,1fr) 82px minmax(0,1fr);align-items:center;gap:9px}
+.team{text-align:center;min-width:0}
+.team-names{font-size:14px;font-weight:800;min-height:40px;display:flex;align-items:center;justify-content:center;line-height:1.25}
+.team small{display:block;color:var(--muted);font-size:10px;font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.score-input{text-align:center;font-size:22px;font-weight:850;padding:8px 3px;font-variant-numeric:tabular-nums}
+.versus{text-align:center;color:var(--muted);font-size:11px;font-weight:900}
+.score-help{text-align:center;font-size:11px;color:var(--muted);margin-top:8px}
+.standings-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}
+td{padding:11px 7px;border-bottom:1px solid #e8f0e9;font-size:13px;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:0}
+.rank{font-weight:900;width:38px}.medal{font-size:18px}
+.player-name{font-weight:800}.num{text-align:center}
+.points{font-weight:900;color:var(--green);font-size:15px}
+.history{display:grid;gap:8px}
+.history-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:9px;align-items:center;background:#f8fbf8;border:1px solid #e1ece3;border-radius:12px;padding:10px}
+.history-no{font-size:12px;font-weight:900;color:var(--green)}
+.history-teams{font-size:12px;line-height:1.35}.history-teams strong{font-weight:800}
+.history-score{font-size:14px;font-weight:900;white-space:nowrap}
+.note{font-size:12px;color:var(--muted);margin:9px 2px 0}
+.notice{background:var(--cream);border:1px solid #e7d8ad;color:#68552a;padding:12px 13px;border-radius:13px;font-size:12px;margin-top:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+button{border:0;border-radius:12px;padding:11px 15px;font:inherit;font-weight:800;cursor:pointer}
+.btn-main{background:var(--green);color:white}.btn-light{background:var(--pale);color:var(--deep);border:1px solid var(--line)}.btn-danger{background:#fff0e8;color:var(--danger);border:1px solid #f0cfc4}
+.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 0}
+@media(min-width:700px){.players{grid-template-columns:repeat(3,minmax(0,1fr))}.match-list{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:34px 16px 30px}h1{font-size:32px}}
+@media(max-width:360px){.match-body{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:5px}.team-names{font-size:12px}.score-input{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Padel · Americano</div>
+ <h1>Turneringsboard</h1>
+ <p>6 spillere · 9 kampe · 24 point pr. kamp</p>
+</header>
+<main>
+<section class="section">
+ <div class="section-head"><div><h2>Spillere</h2><p class="sub">Indtast eller ret navnene – kampplanen ændres ikke</p></div></div>
+ <div class="panel"><div class="players" id="players"></div></div>
+</section>
+<section class="section">
+ <div class="section-head"><div><h2>Kampoversigt</h2><p class="sub">Indtast begge holds point. Summen skal være præcis 24.</p></div></div>
+ <div class="match-list" id="matches"></div>
+ <p class="note">Kun gyldige resultater tæller med i stillingen. Pointfelterne accepterer hele tal fra 0 til 24.</p>
+ <div class="notice"><strong>Bemærk om kampplanen:</strong> Kampfordelingen er fastlåst. Planen indeholder sekvenser, hvor enkelte spillere spiller 3 kampe i træk. Det er accepteret i denne turneringsplan; makkerpar gentages ikke i to på hinanden følgende kampe.</div>
+</section>
+<section class="section">
+ <div class="section-head"><div><h2>Scoreboard</h2><p class="sub">Opdateres automatisk efter hver gyldig kamp</p></div></div>
+ <div class="panel standings-wrap"><table>
+  <thead><tr><th>Pl.</th><th>Spiller</th><th class="num">Kampe</th><th class="num">Sejre</th><th class="num">Point</th><th class="num">Sejr %</th></tr></thead>
+  <tbody id="standings"></tbody>
+ </table><div class="empty" id="standings-empty">Indtast spillernavne og gyldige kampresultater for at se stillingen.</div></div>
+</section>
+<section class="section">
+ <div class="section-head"><div><h2>Resultathistorik</h2><p class="sub">Status og resultat for alle 9 kampe</p></div></div>
+ <div class="panel"><div class="history" id="history"></div></div>
+</section>
+<section class="section">
+ <div class="section-head"><div><h2>Turnering</h2><p class="sub">Dine data gemmes automatisk på denne enhed</p></div></div>
+ <div class="panel actions"><button class="btn-danger" id="reset">Nulstil turnering</button></div>
+ <p class="note">Lagringen er lokal i browseren og synkroniseres ikke automatisk mellem enheder.</p>
+</section>
+<footer>Padel Americano · 6 spillere</footer>
+</main>
+<script>
+const schedule = [
+ [[1,4],[2,5]], [[1,3],[2,6]], [[2,5],[3,6]],
+ [[1,3],[4,5]], [[1,6],[2,4]], [[1,2],[5,6]],
+ [[3,5],[4,6]], [[1,5],[3,4]], [[2,3],[4,6]]
+];
+const STORE='padel-americano-6-complete-v1';
+const blank=()=>({names:['','','','','',''],scores:Array.from({length:9},()=>['',''])});
+let state=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(STORE));if(x&&Array.isArray(x.names)&&Array.isArray(x.scores))return {names:Array.from({length:6},(_,i)=>String(x.names[i]??'')),scores:Array.from({length:9},(_,i)=>Array.isArray(x.scores[i])?[x.scores[i][0]??'',x.scores[i][1]??'']:['',''])};}catch(e){}return blank();}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}}
+function player(n){return state.names[n-1].trim()||`Spiller ${n}`;}
+function validScore(pair){const [a,b]=pair;if(a===''||b==='')return false;const x=Number(a),y=Number(b);return Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&x<=24&&y>=0&&y<=24&&x+y===24;}
+function resultStatus(i){const p=state.scores[i];if(p[0]===''&&p[1]==='')return 'Ikke spillet';if(validScore(p))return 'Gyldigt';return 'Ugyldigt resultat';}
+function renderPlayers(){const root=document.getElementById('players');root.innerHTML='';state.names.forEach((v,i)=>{const wrap=document.createElement('div');wrap.className='player-field';const lab=document.createElement('label');lab.htmlFor='p'+i;lab.textContent='SPILLER '+(i+1);const inp=document.createElement('input');inp.id='p'+i;inp.placeholder='Indtast navn';inp.value=v;inp.maxLength=28;inp.autocomplete='off';inp.addEventListener('input',()=>{state.names[i]=inp.value;save();renderMatches();renderStandings();renderHistory();});wrap.append(lab,inp);root.append(wrap);});}
+function renderMatches(){const root=document.getElementById('matches');root.innerHTML='';schedule.forEach((m,i)=>{const card=document.createElement('article');card.className='match';const top=document.createElement('div');top.className='match-top';const no=document.createElement('span');no.className='match-no';no.textContent='KAMP '+(i+1);const st=document.createElement('span');st.className='status';const status=resultStatus(i);st.textContent=status;st.classList.toggle('valid',status==='Gyldigt');st.classList.toggle('invalid',status==='Ugyldigt resultat');top.append(no,st);
+const body=document.createElement('div');body.className='match-body';
+function team(side,label){const box=document.createElement('div');box.className='team';const small=document.createElement('small');small.textContent=label;const names=document.createElement('div');names.className='team-names';names.textContent=m[side].map(player).join(' + ');box.append(small,names);return box;}
+const home=team(0,'Hjemmehold'),away=team(1,'Udehold');
+function scoreInput(side){const inp=document.createElement('input');inp.className='score-input';inp.type='number';inp.inputMode='numeric';inp.min='0';inp.max='24';inp.step='1';inp.placeholder='–';inp.setAttribute('aria-label',(side===0?'Hjemmehold':'Udehold')+' point i kamp '+(i+1));inp.value=state.scores[i][side];inp.addEventListener('change',()=>{state.scores[i][side]=inp.value;save();renderMatches();renderStandings();renderHistory();});return inp;}
+const mid=document.createElement('div');mid.className='versus';mid.append(scoreInput(0),document.createTextNode('VS'),scoreInput(1));
+body.append(home,mid,away);const help=document.createElement('div');help.className='score-help';help.textContent=validScore(state.scores[i])?'Resultat godkendt · 24 point i alt':(status==='Ugyldigt resultat'?'Ugyldigt: Begge point skal være hele tal og give 24':'Indtast begge holds point');card.append(top,body,help);root.append(card);});}
+function stats(){const s=Array.from({length:6},(_,i)=>({id:i+1,name:player(i+1),played:0,wins:0,points:0,pct:0}));schedule.forEach((m,i)=>{const p=state.scores[i];if(!validScore(p))return;const a=Number(p[0]),b=Number(p[1]);m[0].forEach(n=>{s[n-1].played++;s[n-1].points+=a;if(a>b)s[n-1].wins++;});m[1].forEach(n=>{s[n-1].played++;s[n-1].points+=b;if(b>a)s[n-1].wins++;});});s.forEach(x=>x.pct=x.played?x.wins/x.played*100:0);return s.sort((a,b)=>b.points-a.points||b.wins-a.wins||b.pct-a.pct||a.id-b.id);}
+function renderStandings(){const body=document.getElementById('standings');body.innerHTML='';const rows=stats();const any=rows.some(x=>x.played);document.getElementById('standings-empty').style.display=any?'none':'block';let previous=null,rank=0;rows.forEach((x,i)=>{const same=previous&&x.points===previous.points&&x.wins===previous.wins&&Math.abs(x.pct-previous.pct)<1e-9;if(!same)rank=i+1;previous=x;const tr=document.createElement('tr');const medal=rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':'';const vals=[medal?medal+' '+rank:rank,x.name,x.played,x.wins,x.points,x.pct.toFixed(1)+'%'];vals.forEach((v,j)=>{const td=document.createElement('td');td.textContent=v;if(j===0)td.className='rank';if(j===1)td.className='player-name';if(j>=2)td.classList.add('num');if(j===4)td.classList.add('points');tr.append(td);});body.append(tr);});}
+function renderHistory(){const root=document.getElementById('history');root.innerHTML='';schedule.forEach((m,i)=>{const row=document.createElement('div');row.className='history-row';const no=document.createElement('div');no.className='history-no';no.textContent='K'+(i+1);const teams=document.createElement('div');teams.className='history-teams';teams.textContent=m[0].map(player).join(' + ')+' vs '+m[1].map(player).join(' + ');const score=document.createElement('div');score.className='history-score';score.textContent=validScore(state.scores[i])?state.scores[i][0]+' – '+state.scores[i][1]:(resultStatus(i)==='Ugyldigt resultat'?'Ugyldig':'—');const status=document.createElement('div');status.className='status';status.textContent=resultStatus(i);status.style.gridColumn='2 / 4';row.append(no,teams,score,status);root.append(row);});}
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Er du sikker på, at du vil nulstille turneringen? Alle 6 navne og 9 resultater slettes.')){state=blank();save();renderAll();}});
+function renderAll(){renderPlayers();renderMatches();renderStandings();renderHistory();}
+renderAll();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+</script>
+</body>
+</html>
