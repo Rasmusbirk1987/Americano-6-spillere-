@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#174D38">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Padel Americano">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Padel Americano – 6 spillere</title>
+<style>
+:root{--green-dark:#174D38;--green:#287653;--green-light:#91CFA7;--green-pale:#E7F0E7;--cream:#F4E8C8;--blue-pale:#DCE5E9;--white:#FFFFFF;--text:#244336;--muted:#60766a;--line:#d6e3d8;--danger:#a8433d;--shadow:0 8px 24px rgba(23,77,56,.08)}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f4;color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
+header{background:var(--green-dark);color:white;padding:28px 18px 24px}.header-inner,main{max-width:980px;margin:0 auto}h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.1;margin:0 0 7px}header p{margin:0;color:#e4f0e6}main{padding:22px 14px 50px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 18px;box-shadow:var(--shadow)}h2{font-size:1.2rem;margin:0 0 14px;color:var(--green-dark)}
+.players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.player-field label{display:block;font-size:.82rem;font-weight:650;color:var(--muted);margin:0 0 5px}
+input{font:inherit}.player-field input,.score-input{width:100%;border:1px solid #c9d9cc;border-radius:10px;padding:10px 11px;background:#fbfdfb;color:var(--text);outline:none}.player-field input:focus,.score-input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(40,118,83,.12)}
+.note{font-size:.88rem;color:var(--muted);margin:12px 0 0}.matches{display:grid;gap:12px}.match{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.match-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.match-number{font-weight:750;color:var(--green-dark)}.status{font-size:.76rem;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--blue-pale);color:#435c67;white-space:nowrap}.status.valid{background:var(--green-pale);color:var(--green-dark)}.status.invalid{background:#f8e5e2;color:var(--danger)}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.team{min-width:0;border-radius:11px;padding:10px;background:var(--green-pale)}.team.away{background:#f3f6f7}.team-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:750;margin-bottom:4px}.team-names{font-weight:700;overflow-wrap:anywhere}
+.score-input{width:66px;text-align:center;font-size:1.15rem;font-weight:750;padding:8px 4px;background:white}.score-divider{font-weight:800;color:#8aa095}.score-area{display:flex;align-items:center;gap:7px}.match-message{font-size:.8rem;color:var(--muted);margin:9px 0 0;min-height:1.1em}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:600px;font-size:.9rem}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:.77rem;text-transform:uppercase;letter-spacing:.03em}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.rank{font-weight:800;color:var(--green-dark)}.player-name{font-weight:650}
+.history-row{padding:11px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center}.history-row:last-child{border-bottom:0}.history-num{font-weight:800;color:var(--green-dark)}.history-detail{font-size:.88rem}.history-score{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{color:var(--muted);font-size:.9rem;padding:10px 0}button{border:0;border-radius:11px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}.reset{background:var(--cream);color:#5d4a20}.actions{display:flex;justify-content:flex-end}footer{text-align:center;color:var(--muted);font-size:.8rem;padding:5px 15px 25px}
+@media(max-width:620px){.players{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.teams{grid-template-columns:1fr auto 1fr;gap:6px}.team{padding:8px}.team-names{font-size:.86rem}.score-input{width:54px}.history-row{grid-template-columns:35px 1fr auto;gap:7px}.history-detail{font-size:.82rem}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><h1>Padel Americano</h1><p>6 spillere · 9 kampe · 24 point pr. kamp</p></div></header>
+<main>
+<section class="card"><h2>Spillere</h2><div class="players" id="players"></div><p class="note">Skriv spillernes navne. Kampplanen ændrer sig ikke, når du ændrer navnene.</p></section>
+<section class="card"><h2>Kampresultater</h2><div class="matches" id="matches"></div><p class="note">Indtast begge holds point. Et resultat tæller kun med, når begge tal er hele tal fra 0 til 24, og summen er præcis 24.</p></section>
+<section class="card"><h2>Stillingen</h2><div class="table-wrap"><table><thead><tr><th>Plac.</th><th>Spiller</th><th class="num">Kampe</th><th class="num">Sejre</th><th class="num">Point</th><th class="num">Sejr %</th></tr></thead><tbody id="standings"></tbody></table></div><p class="note">Ved pointlighed afgør flest sejre placeringen. Er der stadig lighed, afgør sejrprocenten. Er alle tre kriterier ens, deles placeringen.</p></section>
+<section class="card"><h2>Kampoversigt</h2><div id="history"></div></section>
+<section class="card"><div class="actions"><button class="reset" id="reset">Nulstil turnering</button></div><p class="note">Dine ændringer gemmes automatisk i denne browser på denne enhed.</p></section>
+</main><footer>Padel Americano · 6 spillere</footer>
+<script>
+(() => {
+"use strict";
+const schedule=[[[1,4],[2,5]],[[1,3],[2,6]],[[2,5],[3,6]],[[1,3],[4,5]],[[1,6],[2,4]],[[1,2],[5,6]],[[3,5],[4,6]],[[1,5],[3,4]],[[2,3],[4,6]]];
+const defaultState=()=>({names:["","","","","",""],scores:Array.from({length:9},()=>({home:"",away:""}))});
+let state=defaultState();
+try{const saved=localStorage.getItem("padel-americano-6-v1");if(saved){const p=JSON.parse(saved);if(Array.isArray(p.names)&&p.names.length===6&&Array.isArray(p.scores)&&p.scores.length===9){state.names=p.names.map(v=>typeof v==="string"?v:"");state.scores=p.scores.map(v=>({home:v&&v.home!==undefined?String(v.home):"",away:v&&v.away!==undefined?String(v.away):""}));}}}catch(e){state=defaultState();}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const name=n=>state.names[n-1].trim()||`Spiller ${n}`;
+const teamText=t=>t.map(name).join(" + ");
+function save(){try{localStorage.setItem("padel-americano-6-v1",JSON.stringify(state));}catch(e){}}
+function validScore(v){if(v.trim()==="")return null;if(!/^(0|[1-9]\d*)$/.test(v))return null;const n=Number(v);return Number.isInteger(n)&&n>=0&&n<=24?n:null;}
+function resultFor(i){const s=state.scores[i],h=validScore(s.home),a=validScore(s.away);if(s.home.trim()===""&&s.away.trim()==="")return{status:"empty",message:"Afventer resultat"};if(h===null||a===null)return{status:"invalid",message:"Indtast hele tal fra 0 til 24 i begge felter"};if(h+a!==24)return{status:"invalid",message:"Summen skal være præcis 24 point"};return{status:"valid",home:h,away:a,message:h===a?"Uafgjort":h>a?"Hjemmeholdet vinder":"Udeholdet vinder"};}
+function renderPlayers(){$("players").innerHTML=state.names.map((v,i)=>`<div class="player-field"><label for="player-${i}">Spiller ${i+1}</label><input id="player-${i}" type="text" maxlength="30" autocomplete="off" placeholder="Navn" value="${esc(v)}"></div>`).join("");state.names.forEach((_,i)=>$("player-"+i).addEventListener("input",e=>{state.names[i]=e.target.value;save();renderMatches();renderStandings();renderHistory();}));}
+function renderMatches(){$("matches").innerHTML=schedule.map((m,i)=>{const r=resultFor(i);return `<article class="match"><div class="match-top"><span class="match-number">Kamp ${i+1}</span><span class="status ${r.status}">${r.status==="valid"?"Godkendt":r.status==="invalid"?"Ugyldigt":"Ikke spillet"}</span></div><div class="teams"><div class="team"><div class="team-label">Hjemmehold</div><div class="team-names">${esc(teamText(m[0]))}</div></div><div class="score-area"><input class="score-input" type="number" min="0" max="24" step="1" inputmode="numeric" aria-label="Hjemmeholdets point i kamp ${i+1}" data-match="${i}" data-side="home" value="${esc(state.scores[i].home)}"><span class="score-divider">–</span><input class="score-input" type="number" min="0" max="24" step="1" inputmode="numeric" aria-label="Udeholdets point i kamp ${i+1}" data-match="${i}" data-side="away" value="${esc(state.scores[i].away)}"></div><div class="team away"><div class="team-label">Udehold</div><div class="team-names">${esc(teamText(m[1]))}</div></div></div><p class="match-message">${esc(r.message)}</p></article>`;}).join("");$("matches").querySelectorAll(".score-input").forEach(input=>input.addEventListener("input",e=>{const i=Number(e.target.dataset.match),side=e.target.dataset.side;state.scores[i][side]=e.target.value;save();renderMatches();renderStandings();renderHistory();const replacement=$("matches").querySelector(`[data-match="${i}"][data-side="${side}"]`);if(replacement)replacement.focus();}));}
+function calculate(){const stats=Array.from({length:6},(_,i)=>({id:i+1,name:name(i+1),matches:0,wins:0,points:0}));schedule.forEach((m,i)=>{const r=resultFor(i);if(r.status!=="valid")return;m[0].forEach(p=>{const s=stats[p-1];s.matches++;s.points+=r.home;if(r.home>r.away)s.wins++;});m[1].forEach(p=>{const s=stats[p-1];s.matches++;s.points+=r.away;if(r.away>r.home)s.wins++;});});stats.forEach(s=>s.pct=s.matches?s.wins/s.matches*100:0);return stats.sort((a,b)=>b.points-a.points||b.wins-a.wins||b.pct-a.pct||a.id-b.id);}
+function sameRank(a,b){return a.points===b.points&&a.wins===b.wins&&Math.abs(a.pct-b.pct)<1e-9;}
+function renderStandings(){const stats=calculate();let rank=0;$("standings").innerHTML=stats.map((s,i)=>{if(i===0||!sameRank(s,stats[i-1]))rank=i+1;const medal=rank===1?"🥇":rank===2?"🥈":rank===3?"🥉":"";return `<tr><td class="rank">${medal} ${rank}</td><td class="player-name">${esc(s.name)}</td><td class="num">${s.matches}</td><td class="num">${s.wins}</td><td class="num">${s.points}</td><td class="num">${s.matches?s.pct.toFixed(1).replace(".",",")+"%":"–"}</td></tr>`;}).join("");}
+function renderHistory(){$("history").innerHTML=schedule.map((m,i)=>{const r=resultFor(i);const score=r.status==="valid"?`${r.home} – ${r.away}`:(state.scores[i].home.trim()||state.scores[i].away.trim())?`${state.scores[i].home.trim()||"–"} – ${state.scores[i].away.trim()||"–"}`:"–";return `<div class="history-row"><div class="history-num">${i+1}.</div><div class="history-detail"><strong>${esc(teamText(m[0]))}</strong> mod <strong>${esc(teamText(m[1]))}</strong><br><span class="note">${esc(r.status==="valid"?r.message:r.status==="invalid"?"Resultat ikke godkendt":"Afventer resultat")}</span></div><div class="history-score">${esc(score)}</div></div>`;}).join("");}
+$("reset").addEventListener("click",()=>{if(!confirm("Er du sikker på, at du vil nulstille turneringen? Alle navne og resultater slettes."))return;state=defaultState();save();renderPlayers();renderMatches();renderStandings();renderHistory();});
+const appearances=Array(6).fill(0),teammates=new Set(),opponents=new Set(),pair=(a,b)=>[Math.min(a,b),Math.max(a,b)].join("-");
+schedule.forEach((m,i)=>{[...m[0],...m[1]].forEach(p=>appearances[p-1]++);teammates.add(pair(...m[0]));for(const a of m[0])for(const b of m[1])opponents.add(pair(a,b));if(i>0&&pair(...schedule[i-1][0])===pair(...m[0]))throw Error("Consecutive teammate pair repeated");});
+if(appearances.some(n=>n!==6)||teammates.size!==15||opponents.size!==15)throw Error("Schedule validation failed");
+renderPlayers();renderMatches();renderStandings();renderHistory();
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}
+})();
+</script>
+</body></html>
